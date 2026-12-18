@@ -253,8 +253,8 @@ function dossier(code){
  <section class="d-une ${ROUGE.has(p.slug)?'r':'b'}"><img src="${esc(p.heros)}" alt="${esc(p.maison)}, ${esc(p.saison)}">
   <div class="bloc in"><span class="etiq">${esc(RUB[p.slug])}</span><h1>${esc(p.titre)}</h1><div class="show">${esc(p.maison)} · ${esc(p.saison)} · ${esc(p.ville)}</div></div></section>
  <section class="chapo-seul"><div class="in"><p class="chapo">${esc(p.chapo)}</p></div></section>
- <section class="looks"><div class="in tete"><h2>the looks.</h2><div class="nav2"><button data-d="-1" aria-label="Looks précédents">←</button><button data-d="1" aria-label="Looks suivants">→</button></div></div>
-  <div class="flu" id="flu">${p.looks.map(l=>`<figure><img loading="lazy" src="${esc(l.img)}" alt="Look ${esc(l.look)}${l.nom?', '+esc(l.nom):''}"><span class="nu">${esc(l.look)}</span><figcaption>${l.nom?esc(l.nom)+' <span>· look '+esc(l.look)+'</span>':'look '+esc(l.look)}</figcaption></figure>`).join('')}</div></section>
+ <section class="looks"><div class="in tete"><h2>${esc(p.titre_looks||"the looks.")}</h2><div class="nav2"><button data-d="-1" aria-label="Looks précédents">←</button><button data-d="1" aria-label="Looks suivants">→</button></div></div>
+  <div class="flu" id="flu">${p.looks.map(l=>l.look===''?`<figure><img loading="lazy" src="${esc(l.img)}" alt="${esc(l.nom)}"><figcaption>${esc(l.nom)}</figcaption></figure>`:`<figure><img loading="lazy" src="${esc(l.img)}" alt="Look ${esc(l.look)}${l.nom?', '+esc(l.nom):''}"><span class="nu">${esc(l.look)}</span><figcaption>${l.nom?esc(l.nom)+' <span>· look '+esc(l.look)+'</span>':'look '+esc(l.look)}</figcaption></figure>`).join('')}</div></section>
  <section class="recit"><div class="in">
   <div class="corps">${x.corps.map(t=>/^\d\./.test(t)?`<p class="liste">${esc(t)}</p>`:`<p>${esc(t)}</p>`).join('')}
    ${x.musique?`<div class="son"><span class="disque" aria-hidden="true"></span><div><span class="lab">soundtrack</span><b>${esc(x.musique.replace(/\s*\((?!\d{4}\))[^)]*\)\s*$/,''))}</b></div></div>`:''}
