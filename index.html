@@ -18,7 +18,7 @@ a{color:inherit}
 .it{font-style:italic}
 /* barre */
 .barre{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .3s,color .3s;color:var(--p)}
-.barre:not(.plein){background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.barre:not(.plein){background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.25) 70%,rgba(0,0,0,0))}.barre:not(.plein) nav a{text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .barre.plein{background:var(--p);color:var(--n);box-shadow:0 1px 0 var(--l)}
 .barre .in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:66px}
 .barre .logo{height:44px;width:120px;background:currentColor;-webkit-mask:url(img/logo-blanc.png) left center/contain no-repeat;mask:url(img/logo-blanc.png) left center/contain no-repeat}
@@ -127,7 +127,7 @@ form.ins input{flex:1 1 240px;min-height:56px;border-radius:99px;border:0;paddin
 .flu{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scroll-padding-left:18px}.flu::before,.flu::after{content:"";flex:none;width:max(4px,calc((100vw - 1320px)/2 + 4px))}
 .flu figure{flex:none;width:min(72vw,360px);margin:0;scroll-snap-align:start;position:relative}
 .flu img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top}
-.flu .nu{position:absolute;top:8px;left:12px;font:800 italic 56px/1 Jost,Futura,sans-serif;color:var(--p);text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.flu .nu{position:absolute;top:0;left:0;font:800 italic 40px/1 Jost,Futura,sans-serif;color:var(--p);background:var(--n);padding:8px 14px 8px 12px}
 .flu figcaption{margin-top:8px;font:500 16px Jost,Futura,sans-serif}
 .flu figcaption span{color:var(--g);font-weight:400}
 .nav2{display:flex;gap:8px}.nav2 button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--n);background:none;font-size:20px;cursor:pointer;color:var(--n)}
@@ -144,12 +144,51 @@ form.ins input{flex:1 1 240px;min-height:56px;border-radius:99px;border:0;paddin
 .cred{color:#4f4d48;font-size:15px;line-height:1.5;margin-top:22px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* --- relecture design du 18 déc. : lisibilité, hiérarchie, téléphone --- */
+h1,.ti{overflow-wrap:anywhere}
+.barre:not(.plein){background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.3) 70%,rgba(0,0,0,0))}
+.barre .logo{height:54px;width:146px}
+.barre nav a.suivre{background:var(--r);color:var(--p);text-shadow:none;margin-left:6px}
+.une h1{margin-right:0}
+.rang.b .an{color:#4a6673}
+.rang{padding-inline:16px;margin-inline:-16px;transition:background .2s}
+.rang:hover{padding-inline:16px}
+@media(hover:hover){.rang.b:hover .an{color:var(--b)}}
+@media(hover:none){.rang:hover{background:none;color:inherit}.rang:hover .mai{color:var(--g)}.rang:hover .mai em{color:var(--n)}.rang.b:hover .an{color:#4a6673}}
+.rang{grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,220px) 130px}
+.rang .an{font-size:clamp(36px,4vw,56px)}
+.rang .ti{font-size:clamp(24px,3vw,40px)}
+.rang img{width:130px;height:172px}
+.som h2,.radar h2,.dose h2,.rx h2,.looks h2,.d-rx h2{font-size:clamp(44px,6.5vw,96px)}
+.une h1{font-size:clamp(54px,9vw,148px)}
+.d-une::after{background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,.6) 45%,rgba(0,0,0,.25) 75%,rgba(0,0,0,0) 100%)}
+.pill.r:focus-visible,.citation a:focus-visible{outline-color:var(--n)}
+.rx a:focus-visible,.rx button:focus-visible{outline-color:var(--n)}
+.son .lab{display:block;color:#cfccc4;font:500 14px/1.2 Jost,Futura,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.chapo-seul{padding-block:clamp(50px,8vw,100px) 0}
+.chapo-seul .chapo{font-size:clamp(28px,3.4vw,46px);max-width:26ch}
+.recit{padding-block:clamp(30px,5vw,60px) clamp(50px,8vw,110px)}
+.recit .in{grid-template-columns:minmax(0,1fr)}
+.recit .corps{max-width:62ch}
+.plus{margin-top:22px;background:none;border:1.5px solid currentColor;color:inherit;min-height:46px;padding:0 22px;border-radius:99px;font:600 16px/1 Jost,Futura,sans-serif;cursor:pointer}
+@media(max-width:760px){
+ .rang{grid-template-columns:62px minmax(0,1fr) 84px;gap:12px}.rang img{width:84px;height:112px}.rang .an{font-size:26px}.rang .ti{font-size:22px}
+ .ping{grid-template-columns:84px minmax(0,1fr)}.ping .quand{font-size:20px}
+}
+@media(max-width:560px){
+ .une{grid-template-rows:48svh auto}.une h1{font-size:clamp(44px,12vw,54px)}
+ .filtres{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px}.filtres button{flex:none}
+ .feuille{transform:none;background-image:none}
+ .son{border-radius:28px}
+ .barre nav a{padding:12px 9px}
+}
 </style>
 </head>
 <body>
 <header class="barre" id="barre"><div class="in">
  <a href="#" class="logo" aria-label="runway rehab, accueil"></a>
- <nav><a href="#index"><span>index</span></a><a href="#radar"><span>radar</span></a><a href="#rx" class="opt"><span>the prescription</span></a></nav>
+ <nav><a href="#index"><span>index</span></a><a href="#radar"><span>radar</span></a><a href="#rx" class="opt"><span>the prescription</span></a><a class="suivre" href="https://www.instagram.com/runway_rehab/"><span>follow</span></a></nav>
 </div></header>
 <main id="vue"></main>
 <script>
@@ -161,7 +200,7 @@ const MUGLER={corps:["March 1995, Paris. To celebrate twenty years of his house,
  citation:"getting dressed is a performance.",ordonnance:["a waist cinched to the point of drama.","shoulders that enter the room before you do.","one metallic piece, never two.","a coat you can drop on cue."],musique:"James Brown, « Get Up (I Feel Like Being a) Sex Machine »"};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const an=p=>(p.saison.match(/\d{4}/)||[''])[0];
-let D=[],RADAR=[];
+let D=[],RADAR=[],RMAX=5,IMAX=6;
 const publie=p=>new Date(p.date+'T'+(p.heure||'00:00')+':00')<=new Date();const vue=document.getElementById('vue'),barre=document.getElementById('barre');
 const feuille=(items,patient)=>`<div class="feuille"><div class="haut"><span class="Rx">Rx</span><img src="img/logo-rouge.png" alt="runway rehab"></div><div class="pat">patient: you · take as needed, preferably on a sunday</div><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="sig">runway rehab</div></div>`;
 const rang=p=>`<a class="rang ${ROUGE.has(p.slug)?'r':'b'}" href="#${p.code}" data-s="${p.slug}"><span class="an">${an(p)}</span><span class="ti">${esc(p.titre)}</span><span class="mai"><em>${esc(RUB[p.slug])}</em>${esc(p.maison)}, ${esc(p.ville)}</span><img loading="lazy" src="${esc(p.looks[0].img)}" alt=""></a>`;
@@ -169,8 +208,8 @@ const mois=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","d
 const url=u=>/^https:\/\//.test(u||'')?u:'';
 function radar(){
  if(!RADAR.length)return '<p class="vide">nothing on the radar yet. check back tomorrow.</p>';
- return RADAR.slice(0,12).map(r=>{const[y,m,j]=r.date.split('-');const d=D.find(p=>p.code===r.dossier);
-  return `<div class="ping"><span class="quand">${+j} ${mois[+m-1]}</span><div>${r.type==='back'?`<b>${esc(r.sujet)}</b> <span>is back · it started at</span> <b>${esc(r.maison)}</b>, ${esc(r.collection)}`:`<b>${esc(r.star)}</b> <span>in</span> <b>${esc(r.maison)}</b>, ${esc(r.collection)}`}<em>${esc(r.evenement)}</em></div><span class="liens">${d?`<a href="#${d.code}">case file →</a>`:''}${url(r.source)?`<a href="${esc(url(r.source))}">source ↗</a>`:''}</span></div>`}).join('');
+ return RADAR.slice(0,RMAX).map(r=>{const[y,m,j]=r.date.split('-');const d=D.find(p=>p.code===r.dossier);
+  return `<div class="ping"><span class="quand">${+j} ${mois[+m-1]}</span><div>${r.type==='back'?`<b>${esc(r.sujet)}</b> <span>is back · it started ${r.sujet.toLowerCase().includes((r.maison||'').toLowerCase())?'with':'at <b>'+esc(r.maison)+'</b>, with'}</span> ${esc(r.collection)}`:`<b>${esc(r.star)}</b> <span>in</span> <b>${esc(r.maison)}</b>, ${esc(r.collection)}`}<em>${esc(r.evenement)}</em></div><span class="liens">${d?`<a href="#${d.code}">case file →</a>`:''}${url(r.source)?`<a href="${esc(url(r.source))}">source ↗</a>`:''}</span></div>`}).join('');
 }
 function accueil(){
  const u=D[0],g=D.find(p=>p.ordonnance);
@@ -186,13 +225,9 @@ function accueil(){
  <div class="ticker" aria-hidden="true"><div>${noms}${noms}</div></div>
  <section class="som in" id="index">
   <div class="tete"><h2>the index.</h2>
-   <div class="filtres">${[['tous','everything'],...Object.entries(RUB)].map(([s,n],i)=>`<button data-f="${s}" class="${i?'':'on'}">${esc(n)}</button>`).join('')}</div></div>
-  <div id="liste">${D.map(rang).join('')}</div>
+   <div class="filtres">${[['tous','everything'],...Object.entries(RUB).filter(([s])=>D.some(p=>p.slug===s))].map(([s,n],i)=>`<button data-f="${s}" class="${i?'':'on'}">${esc(n)}</button>`).join('')}</div></div>
+  <div id="liste">${D.slice(0,IMAX).map(rang).join('')}</div>${D.length>IMAX?`<button class="plus" data-tout="liste">see all ${D.length} case files</button>`:''}
  </section>
- <section class="radar" id="radar"><div class="in">
-  <div class="tete"><h2>the archive <em class="it">radar.</em></h2><p>Every morning we scan red carpets, premieres, new collections and pop culture for archive pieces and the trends coming back. Fashion is a cycle: here is where it is right now.</p></div>
-  <div id="radar-liste">${radar()}</div>
- </div></section>
  ${g?`<section class="rx" id="rx"><div class="in">
   <div><h2>the prescription.</h2><p>Every case file ends with one: how to wear the show today, with what you already own and one thing you don't. The latest comes from ${esc(g.maison)}, ${an(g)}.</p><a class="pill n" href="#${g.code}">read the file →</a></div>
   ${feuille(g.ordonnance)}
@@ -201,6 +236,10 @@ function accueil(){
   <h2>one show a day, <em class="it">on instagram.</em></h2>
   <p>New case files every morning, archive sightings every evening. The weekly newsletter is coming soon.</p>
   <a class="pill r" href="https://www.instagram.com/runway_rehab/">follow @runway_rehab →</a>
+ </div></section>
+ <section class="radar" id="radar"><div class="in">
+  <div class="tete"><h2>the archive <em class="it">radar.</em></h2><p>Every morning we scan red carpets, premieres, new collections and pop culture for archive pieces and the trends coming back. Fashion is a cycle: here is where it is right now.</p></div>
+  <div id="radar-liste">${radar()}</div>${RADAR.length>RMAX?`<button class="plus" data-tout="radar">more sightings</button>`:''}
  </div></section>
  ${pied()}`;
 }
@@ -213,15 +252,15 @@ function dossier(code){
  vue.innerHTML=`
  <section class="d-une ${ROUGE.has(p.slug)?'r':'b'}"><img src="${esc(p.heros)}" alt="${esc(p.maison)}, ${esc(p.saison)}">
   <div class="bloc in"><span class="etiq">${esc(RUB[p.slug])}</span><h1>${esc(p.titre)}</h1><div class="show">${esc(p.maison)} · ${esc(p.saison)} · ${esc(p.ville)}</div></div></section>
+ <section class="chapo-seul"><div class="in"><p class="chapo">${esc(p.chapo)}</p></div></section>
+ <section class="looks"><div class="in tete"><h2>the looks.</h2><div class="nav2"><button data-d="-1" aria-label="Looks précédents">←</button><button data-d="1" aria-label="Looks suivants">→</button></div></div>
+  <div class="flu" id="flu">${p.looks.map(l=>`<figure><img loading="lazy" src="${esc(l.img)}" alt="Look ${esc(l.look)}${l.nom?', '+esc(l.nom):''}"><span class="nu">${esc(l.look)}</span><figcaption>${l.nom?esc(l.nom)+' <span>· look '+esc(l.look)+'</span>':'look '+esc(l.look)}</figcaption></figure>`).join('')}</div></section>
  <section class="recit"><div class="in">
-  <p class="chapo">${esc(p.chapo)}</p>
   <div class="corps">${x.corps.map(t=>/^\d\./.test(t)?`<p class="liste">${esc(t)}</p>`:`<p>${esc(t)}</p>`).join('')}
-   ${x.musique?`<div class="son"><span class="disque" aria-hidden="true"></span><div><span style="color:#cfccc4;font-size:13px">soundtrack</span><br><b>${esc(x.musique.replace(/\s*\((?!\d{4}\))[^)]*\)\s*$/,''))}</b></div></div>`:''}
+   ${x.musique?`<div class="son"><span class="disque" aria-hidden="true"></span><div><span class="lab">soundtrack</span><b>${esc(x.musique.replace(/\s*\((?!\d{4}\))[^)]*\)\s*$/,''))}</b></div></div>`:''}
    <p class="cred">${esc((p.credits&&p.credits.length?p.credits:['Images: Vogue Runway / Condé Nast Archive']).join(' · '))}. First posted on Instagram, ${esc(p.jour.replace(/ \(.*\)/,''))}.</p></div>
  </div></section>
  ${x.citation?`<section class="citation"><div class="in"><p>“${esc(x.citation)}”</p></div></section>`:''}
- <section class="looks"><div class="in tete"><h2>the looks.</h2><div class="nav2"><button data-d="-1" aria-label="Looks précédents">←</button><button data-d="1" aria-label="Looks suivants">→</button></div></div>
-  <div class="flu" id="flu">${p.looks.map(l=>`<figure><img loading="lazy" src="${esc(l.img)}" alt="Look ${esc(l.look)}${l.nom?', '+esc(l.nom):''}"><span class="nu">${esc(l.look)}</span><figcaption>${l.nom?esc(l.nom)+' <span>· look '+esc(l.look)+'</span>':'look '+esc(l.look)}</figcaption></figure>`).join('')}</div></section>
  ${x.ordonnance?`<section class="d-rx"><div class="in"><div><h2>the prescription.</h2><p>How to wear this show today, without a time machine.</p></div>${feuille(x.ordonnance)}</div></section>`:''}
  ${nx?`<a class="suite" href="#${nx.code}"><img loading="lazy" src="${esc(nx.heros)}" alt=""><div class="in"><span class="s">next case file · ${esc(nx.maison)}, ${an(nx)}</span><span class="t">${esc(nx.titre)}</span></div></a>`:''}
  ${pied()}`;
@@ -229,6 +268,8 @@ function dossier(code){
 }
 function route(){const h=location.hash.slice(1);if(/^(n\d{3}|a\d{8}[a-z]?)$/.test(h))return dossier(h);accueil();if(h)document.getElementById(h)?.scrollIntoView()}
 vue.addEventListener('click',e=>{
+ const tout=e.target.closest('button[data-tout]');
+ if(tout){if(tout.dataset.tout==='radar'){RMAX=RADAR.length;document.getElementById('radar-liste').innerHTML=radar()}else{document.getElementById('liste').innerHTML=D.map(rang).join('')}tout.remove();return}
  const f=e.target.closest('button[data-f]');
  if(f){document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));const s=f.dataset.f;
   document.getElementById('liste').innerHTML=D.filter(p=>s==='tous'||p.slug===s).map(rang).join('')}
