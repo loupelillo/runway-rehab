@@ -1,5 +1,105 @@
 [
  {
+  "type": "worn",
+  "date": "2026-12-21",
+  "star": "Rihanna",
+  "maison": "Thierry Mugler",
+  "collection": "F/W 1992, black double-breasted jacket with a zigzag hem",
+  "evenement": "A$AP Rocky's AWGE holiday party, Los Angeles",
+  "source": "https://www.vogue.com/article/rihanna-asap-rocky-corporate-holiday-party-dressing-2026-12-22",
+  "dossier": ""
+ },
+ {
+  "type": "back",
+  "date": "2026-12-16",
+  "sujet": "the balenciaga le city bag",
+  "maison": "Balenciaga",
+  "collection": "the motorcycle-inspired bag Nicolas Ghesquière launched in 2001",
+  "evenement": "The bag turns 25, and Nicole Richie celebrated it with her daughter Kate at Balenciaga on Rodeo Drive",
+  "source": "https://www.harpersbazaar.com/celebrity/latest/a74774569/nicole-richie-daughter-kate-madden-rare-outing-balenciaga-le-city-bag-anniversary-event-photos/",
+  "dossier": ""
+ },
+ {
+  "type": "worn",
+  "date": "2026-12-19",
+  "star": "Bella Hadid",
+  "maison": "Jean Paul Gaultier",
+  "collection": "F/W 2004, plaid wrap skirt, with Louis Vuitton F/W 2004 pumps and a Dolce & Gabbana F/W 2002 top",
+  "evenement": "Christmas presents for the Orebella team, on her Instagram",
+  "source": "https://www.wmagazine.com/fashion/bella-hadid-vintage-christmas-look",
+  "dossier": ""
+ },
+ {
+  "type": "worn",
+  "date": "2026-12-19",
+  "star": "Kylie Jenner",
+  "maison": "Gucci",
+  "collection": "S/S 2001 by Tom Ford, belted black coat",
+  "evenement": "Saturday Night Live after-party with Timothée Chalamet, New York",
+  "source": "https://www.wmagazine.com/fashion/kylie-jenner-nyc-snl-black-leather-outfits",
+  "dossier": ""
+ },
+ {
+  "type": "back",
+  "date": "2026-12-13",
+  "sujet": "black velvet",
+  "maison": "Yves Saint Laurent",
+  "collection": "F/W 2002 by Tom Ford, velvet trousers with bows at the knee",
+  "evenement": "Celebrities are swapping sequins for velvet this holiday season, and Lila Moss wore the 2002 set to the Fashion Awards in London",
+  "source": "https://www.marieclaire.com/fashion/celebrity-style/black-velvet-holiday-dressing-winter-trend-2026/",
+  "dossier": ""
+ },
+ {
+  "type": "back",
+  "date": "2026-12-20",
+  "sujet": "the coat from the holiday",
+  "maison": "Christian Dior",
+  "collection": "F/W 2005 by John Galliano, look 28",
+  "evenement": "The Holiday turns 20 and is back in US theaters, and collectors are hunting down Cameron Diaz's coat",
+  "source": "https://www.marieclaire.com/fashion/celebrity-style/the-holiday-cameron-diaz-outfits-vintage-collector-interview/",
+  "dossier": ""
+ },
+ {
+  "type": "worn",
+  "date": "2026-12-17",
+  "star": "Kylie Jenner",
+  "maison": "Giorgio Armani",
+  "collection": "F/W 2000, ready-to-wear",
+  "evenement": "Lunch at RH Guesthouse, New York",
+  "source": "https://www.harpersbazaar.com/celebrity/latest/a74743047/kylie-jenner-new-york-style-streak-vintage-outfits-khy/",
+  "dossier": ""
+ },
+ {
+  "type": "worn",
+  "date": "2026-12-16",
+  "star": "Kylie Jenner",
+  "maison": "Roberto Cavalli",
+  "collection": "F/W 1999, curly shearling coat",
+  "evenement": "A night out in New York",
+  "source": "https://www.thefashionspot.com/fashion-news/996254-kylie-jenner-fur-coat-minidress-roberto-cavalli-nyc",
+  "dossier": ""
+ },
+ {
+  "type": "back",
+  "date": "2026-12-18",
+  "sujet": "the fur-trimmed sleeve",
+  "maison": "Valentino",
+  "collection": "F/W 1998, the gown Hailey Bieber wore",
+  "evenement": "Hailey Bieber wore a 1998 Valentino gown with fur sleeves, Kylie Jenner went custom: the holiday micro-trend of 2026",
+  "source": "https://www.whowhatwear.com/fashion/celebrity-style/fur-trim-holiday-micro-trend-hailey-bieber-kylie-jenner-2026",
+  "dossier": ""
+ },
+ {
+  "type": "worn",
+  "date": "2026-12-17",
+  "star": "McKenna Grace",
+  "maison": "Elie Saab",
+  "collection": "F/W 2006, ready-to-wear",
+  "evenement": "Golden Eve, Los Angeles",
+  "source": "https://wwd.com/pop-culture/celebrity-news/mckenna-grace-vintage-elie-saab-gown-golden-eve-1239505781/",
+  "dossier": ""
+ },
+ {
   "type": "back",
   "date": "2026-12-09",
   "sujet": "diana's revenge dress",
