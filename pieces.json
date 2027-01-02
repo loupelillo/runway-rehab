@@ -1,0 +1,122 @@
+[
+ {
+  "id": "helmut-lang-1998",
+  "ordre": 5,
+  "maison": "Helmut Lang",
+  "saison": "spring/summer 1998",
+  "annee": 1998,
+  "piece": "The feather micro-mini",
+  "lou": "",
+  "prix": 624,
+  "prix_txt": "€624",
+  "site": "1stDibs",
+  "lien": "https://www.1stdibs.com/fr/mode/sacs-%C3%A0-main/sacs-de-soir%C3%A9e-et-minaudi%C3%A8res/collection-printemps-%C3%A9t%C3%A9-1998-micro-mini-helmut-lang/id-v_30647502/",
+  "vu_le": "2 Jan 2027",
+  "image": "img/shop/helmut-lang-1998.jpg",
+  "credit_image": "Runway, spring/summer 1998: Vogue Runway / Condé Nast Archive",
+  "statut": "available",
+  "post": "rare finds n°01",
+  "dupe": {
+   "nom": "a feather clutch",
+   "prix_txt": "€56",
+   "site": "eBay",
+   "lien": "https://www.ebay.fr/itm/188770587812"
+  }
+ },
+ {
+  "id": "gianni-versace-1992",
+  "ordre": 4,
+  "maison": "Gianni Versace",
+  "saison": "fall/winter 1992",
+  "annee": 1992,
+  "piece": "The bondage jacket, gold Medusa buttons",
+  "lou": "",
+  "prix": 2784,
+  "prix_txt": "€2,784",
+  "site": "1stDibs",
+  "lien": "https://www.1stdibs.com/fr/mode/v%C3%AAtements/vestes/veste-bondage-noire-avec-boutons-dor%C3%A9s-versace-1992/id-v_24727442/",
+  "vu_le": "2 Jan 2027",
+  "image": "img/shop/gianni-versace-1992.jpg",
+  "credit_image": "Runway, fall/winter 1992: Vogue Runway / Condé Nast Archive",
+  "statut": "available",
+  "post": "rare finds n°01",
+  "dupe": {
+   "nom": "black, gold buttons",
+   "prix_txt": "€42",
+   "site": "Zara",
+   "lien": "https://www.zara.com/fr/fr/blazer-a-boutons-dores-zw-collection-p07047998.html"
+  }
+ },
+ {
+  "id": "prada-1996",
+  "ordre": 3,
+  "maison": "Prada",
+  "saison": "spring/summer 1996",
+  "annee": 1996,
+  "piece": "The chartreuse safari set. Bag included",
+  "lou": "",
+  "prix": 6110,
+  "prix_txt": "€6,110",
+  "site": "1stDibs",
+  "lien": "https://www.1stdibs.com/fr/mode/v%C3%AAtements/costumes-et-ensembles/ensemble-veste-safari-jupe-et-sac-imprim%C3%A9-chartreuse-prada-ss-1996/id-v_26138632/",
+  "vu_le": "2 Jan 2027",
+  "image": "img/shop/prada-1996.jpg",
+  "credit_image": "Runway, spring/summer 1996: Vogue Runway / Condé Nast Archive",
+  "statut": "available",
+  "post": "rare finds n°01",
+  "dupe": {
+   "nom": "the olive utility jacket",
+   "prix_txt": "€150",
+   "site": "Massimo Dutti",
+   "lien": "https://www.massimodutti.com/fr/veste-a-col-chemise-et-patte-boutonnee-l06709755"
+  }
+ },
+ {
+  "id": "maison-martin-margiela-2000",
+  "ordre": 2,
+  "maison": "Maison Martin Margiela",
+  "saison": "fall/winter 2000",
+  "annee": 2000,
+  "piece": "The oversized jacket",
+  "lou": "",
+  "prix": 7391,
+  "prix_txt": "€7,391",
+  "site": "1stDibs",
+  "lien": "https://www.1stdibs.com/fr/mode/v%C3%AAtements/manteaux-et-v%C3%AAtements-dext%C3%A9rieur/maison-martin-margiela-veste-de-tailleur-gris-bleu-surdimensionn%C3%A9e-aw-2000/id-v_27088472/",
+  "vu_le": "2 Jan 2027",
+  "image": "img/shop/maison-martin-margiela-2000.jpg",
+  "credit_image": "Runway, fall/winter 2000: Vogue Runway / Condé Nast Archive",
+  "statut": "available",
+  "post": "rare finds n°01",
+  "dupe": {
+   "nom": "the big grey blazer",
+   "prix_txt": "€80",
+   "site": "Mango",
+   "lien": "https://shop.mango.com/fr/fr/p/femme/blazer/ajustees/blazer-costume-droit/37074111/92/00"
+  }
+ },
+ {
+  "id": "vivienne-westwood-1993",
+  "ordre": 1,
+  "maison": "Vivienne Westwood",
+  "saison": "fall/winter 1993",
+  "annee": 1993,
+  "piece": "The cropped faux fur jacket",
+  "lou": "",
+  "prix": 9164,
+  "prix_txt": "€9,164",
+  "site": "1stDibs",
+  "lien": "https://www.1stdibs.com/fr/mode/v%C3%AAtements/vestes/vivienne-westwood-veste-courte-surdimensionn%C3%A9e-en-fausse-fourrure-noire-automne-hiver-1993/id-v_22299702/",
+  "vu_le": "2 Jan 2027",
+  "image": "img/shop/vivienne-westwood-1993.jpg",
+  "credit_image": "Runway, fall/winter 1993: Vogue Runway / Condé Nast Archive",
+  "statut": "available",
+  "post": "rare finds n°01",
+  "dupe": {
+   "nom": "the fluffy cropped jacket",
+   "prix_txt": "€45",
+   "site": "H&M",
+   "lien": "https://www2.hm.com/fr_fr/productpage.1376704001.html"
+  }
+ }
+]
