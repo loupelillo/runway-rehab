@@ -172,6 +172,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .a-tete .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
 .a-tete .meta b{color:var(--n);font-weight:600}
 .a-une{margin:0}
+.a-une figcaption .credit{color:var(--n);font-weight:600}
+.credits-gal{margin:18px 0 0;padding:12px 14px;background:var(--p2);font-size:14px;line-height:1.5;color:var(--n)}.credits-gal b{font:700 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-right:6px}
 .a-une.carte img{width:auto;max-width:100%;max-height:88vh;margin-inline:auto;display:block;object-fit:contain}
 .a-une img{width:100%;max-height:88vh;object-fit:cover;object-position:50% 22%}
 .a-une figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding-block:10px;border-bottom:1px solid var(--l)}
@@ -191,7 +193,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .son .lab{display:block;color:#cfccc4;font:600 11px/1.2 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px}
 .son b{font:700 16px/1.3 Jost,Futura,sans-serif}
 .trouver{margin-top:30px;border-top:1px solid var(--l);padding-top:16px}.trouver h3{font:700 22px Jost,Futura,sans-serif;margin:0 0 10px}.trouver a{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--l);color:inherit;text-decoration:none}.trouver a b{font-weight:600}.trouver a span{color:var(--g)}.trouver a em{font-style:normal;color:var(--r,#CC1A2E);white-space:nowrap}.trouver small{display:block;color:var(--g);font-size:13px;margin-top:8px}
-.cred{color:var(--g);font-size:14px;line-height:1.55;margin-top:26px;border-top:1px solid var(--l);padding-top:14px}
+.cred{color:var(--n);font-size:14px;line-height:1.55;margin-top:26px;border-top:1px solid var(--l);padding-top:14px}
 .partage{align-self:start;position:sticky;top:76px;display:grid;gap:10px;font-size:14px}
 .partage a{font:600 15px Jost,Futura,sans-serif}
 @media(max-width:1020px){.a-corps{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.partage{display:none}}
@@ -330,7 +332,7 @@ function dossier(code){
  vue.innerHTML=`
  <header class="a-tete in">${kick(p)}<h1>${esc(p.titre)}</h1><p class="std">${esc(p.chapo)}</p>
   <div class="meta"><span>by <b>lou</b></span><span>${esc(p.jour)}</span><a href="${IG}">first posted on instagram ↗</a></div></header>
- <figure class="a-une in${/\/loop-/.test(p.heros)?' carte':''}"><img src="${esc(p.heros)}" alt="${esc(p.maison)}, ${esc(p.saison)}"><figcaption class="meta"><span>${esc([p.maison!=='runway rehab'?p.maison:'',p.saison,p.ville].filter(Boolean).join(' · '))}</span><span>${esc((p.credits[0]||'Images: Vogue Runway / Condé Nast Archive').replace(/\.$/,''))}</span></figcaption></figure>
+ <figure class="a-une in${/\/loop-/.test(p.heros)?' carte':''}"><img src="${esc(p.heros)}" alt="${esc(p.maison)}, ${esc(p.saison)}"><figcaption class="meta"><span>${esc([p.maison!=='runway rehab'?p.maison:'',p.saison,p.ville].filter(Boolean).join(' · '))}</span><span class="credit">${esc((p.credits[0]||'Images: Vogue Runway / Condé Nast Archive').replace(/\.$/,''))}</span></figcaption></figure>
  <section class="in a-corps">
   <aside class="fiche"><dl>${fiche.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></aside>
   <div class="texte">${x.corps.map((t,k)=>/^\d\./.test(t)?`<p class="liste">${esc(bio(t))}</p>`:`<p class="${k||p.slug==='diary'?'':'lead'}">${esc(bio(t))}</p>`).join('')}
@@ -340,7 +342,7 @@ function dossier(code){
    <p class="cred">${esc((p.credits&&p.credits.length?p.credits:['Images: Vogue Runway / Condé Nast Archive']).map(c=>c.replace(/\.$/,'')).join(' · '))}. First posted on Instagram, ${esc(p.jour)}.</p></div>
   <aside class="partage"><span class="cap">share</span><a href="${IG}">send it on instagram ↗</a><a href="${SUB}/subscribe">get the sunday letter →</a><a href="#index">every story →</a></aside>
  </section>
- ${p.looks.length?`<section class="galerie in"><h2>${esc(slides?'the carousel.':(p.titre_looks||'the looks.'))}</h2><div class="gal ${slides?'slides':''}">${p.looks.map(l=>`<figure${/\/loop-/.test(l.img)?' class="carte"':''}><img loading="lazy" src="${esc(l.img)}" alt="${esc(l.nom||'')}">${l.nom||l.look?`<figcaption>${l.look?`<b>look ${esc(l.look)}</b>`:''}${esc(l.nom)}</figcaption>`:''}</figure>`).join('')}</div></section>`:''}
+ ${p.looks.length?`<section class="galerie in"><h2>${esc(slides?'the carousel.':(p.titre_looks||'the looks.'))}</h2><div class="gal ${slides?'slides':''}">${p.looks.map(l=>`<figure${/\/loop-/.test(l.img)?' class="carte"':''}><img loading="lazy" src="${esc(l.img)}" alt="${esc(l.nom||'')}">${l.nom||l.look?`<figcaption>${l.look?`<b>look ${esc(l.look)}</b>`:''}${esc(l.nom)}</figcaption>`:''}</figure>`).join('')}</div><p class="credits-gal"><b>photo credits</b>${esc((p.credits&&p.credits.length?p.credits:['Images: Vogue Runway / Condé Nast Archive']).filter(c=>!/^Sources?:/i.test(c)).map(c=>c.replace(/\.$/,'')).join(' · '))}</p></section>`:''}
  ${p.integres&&p.integres.length?`<section class="galerie in"><h2>the originals.</h2><div class="og">${p.integres.map(o=>o.type==='youtube'?`<figure><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${esc(o.id)}" title="${esc(o.legende)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>${esc(o.legende)}</figcaption></figure>`:`<figure><blockquote class="instagram-media" data-instgrm-permalink="${esc(o.url)}" data-instgrm-version="14"><a href="${esc(o.url)}">view the original post on instagram ↗</a></blockquote><figcaption>${esc(o.legende)}</figcaption></figure>`).join('')}</div></section>`:''}
  ${x.ordonnance?`<section class="d-rx"><div class="in"><div><span class="kick r">the prescription</span><h2>how to wear it now.</h2><p>How to wear this show today, without a time machine.</p></div>${feuille(x.ordonnance)}</div></section>`:''}
  ${meme.length?`<section class="sec in"><div class="tete"><h2>more ${esc(PLUR[p.slug])}.</h2><a class="tout" href="#section-${p.slug}">see all →</a></div><div class="cartes">${meme.map(carte).join('')}</div></section>`:''}
