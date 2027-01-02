@@ -203,6 +203,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
 .gal figure{margin:0}
 .gal figure.carte img{aspect-ratio:3/4;object-fit:contain}
+.gal figcaption .cr{display:block;margin-top:3px;font-size:12px;color:var(--g)}
 .og{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2vw,28px);align-items:start}
 .og figure{margin:0;min-width:0}.og .instagram-media{min-width:0!important;width:100%!important;margin:0!important}
 .og .yt{position:relative;aspect-ratio:16/9;background:var(--p2)}.og .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -332,7 +333,7 @@ function dossier(code){
  vue.innerHTML=`
  <header class="a-tete in">${kick(p)}<h1>${esc(p.titre)}</h1><p class="std">${esc(p.chapo)}</p>
   <div class="meta"><span>by <b>lou</b></span><span>${esc(p.jour)}</span><a href="${IG}">first posted on instagram ↗</a></div></header>
- <figure class="a-une in${/\/loop-/.test(p.heros)?' carte':''}"><img src="${esc(p.heros)}" alt="${esc(p.maison)}, ${esc(p.saison)}"><figcaption class="meta"><span>${esc([p.maison!=='runway rehab'?p.maison:'',p.saison,p.ville].filter(Boolean).join(' · '))}</span><span class="credit">${esc((p.credits[0]||'Images: Vogue Runway / Condé Nast Archive').replace(/\.$/,''))}</span></figcaption></figure>
+ <figure class="a-une in${/\/loop-/.test(p.heros)?' carte':''}"><img src="${esc(p.heros)}" alt="${esc(p.maison)}, ${esc(p.saison)}"><figcaption class="meta"><span>${esc([p.maison!=='runway rehab'?p.maison:'',p.saison,p.ville].filter(Boolean).join(' · '))}</span><span class="credit">${esc((p.credit_heros||p.credits[0]||'Images: Vogue Runway / Condé Nast Archive').replace(/\.$/,''))}</span></figcaption></figure>
  <section class="in a-corps">
   <aside class="fiche"><dl>${fiche.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></aside>
   <div class="texte">${x.corps.map((t,k)=>/^\d\./.test(t)?`<p class="liste">${esc(bio(t))}</p>`:`<p class="${k||p.slug==='diary'?'':'lead'}">${esc(bio(t))}</p>`).join('')}
@@ -342,7 +343,7 @@ function dossier(code){
    <p class="cred">${esc((p.credits&&p.credits.length?p.credits:['Images: Vogue Runway / Condé Nast Archive']).map(c=>c.replace(/\.$/,'')).join(' · '))}. First posted on Instagram, ${esc(p.jour)}.</p></div>
   <aside class="partage"><span class="cap">share</span><a href="${IG}">send it on instagram ↗</a><a href="${SUB}/subscribe">get the sunday letter →</a><a href="#index">every story →</a></aside>
  </section>
- ${p.looks.length?`<section class="galerie in"><h2>${esc(slides?'the carousel.':(p.titre_looks||'the looks.'))}</h2><div class="gal ${slides?'slides':''}">${p.looks.map(l=>`<figure${/\/loop-/.test(l.img)?' class="carte"':''}><img loading="lazy" src="${esc(l.img)}" alt="${esc(l.nom||'')}">${l.nom||l.look?`<figcaption>${l.look?`<b>look ${esc(l.look)}</b>`:''}${esc(l.nom)}</figcaption>`:''}</figure>`).join('')}</div><p class="credits-gal"><b>photo credits</b>${esc((p.credits&&p.credits.length?p.credits:['Images: Vogue Runway / Condé Nast Archive']).filter(c=>!/^Sources?:/i.test(c)).map(c=>c.replace(/\.$/,'')).join(' · '))}</p></section>`:''}
+ ${p.looks.length?`<section class="galerie in"><h2>${esc(slides?'the carousel.':(p.titre_looks||'the looks.'))}</h2><div class="gal ${slides?'slides':''}">${p.looks.map(l=>`<figure${/\/loop-/.test(l.img)||l.carte?' class="carte"':''}><img loading="lazy" src="${esc(l.img)}" alt="${esc(l.nom||'')}">${l.nom||l.look||l.credit?`<figcaption>${l.look?`<b>look ${esc(l.look)}</b>`:''}${esc(l.nom)}${l.credit?`<span class="cr">${esc(l.credit)}</span>`:''}</figcaption>`:''}</figure>`).join('')}</div><p class="credits-gal"><b>photo credits</b>${esc((p.credits&&p.credits.length?p.credits:['Images: Vogue Runway / Condé Nast Archive']).filter(c=>!/^Sources?:/i.test(c)).map(c=>c.replace(/\.$/,'')).join(' · '))}</p></section>`:''}
  ${p.integres&&p.integres.length?`<section class="galerie in"><h2>the originals.</h2><div class="og">${p.integres.map(o=>o.type==='youtube'?`<figure><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${esc(o.id)}" title="${esc(o.legende)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>${esc(o.legende)}</figcaption></figure>`:`<figure><blockquote class="instagram-media" data-instgrm-permalink="${esc(o.url)}" data-instgrm-version="14"><a href="${esc(o.url)}">view the original post on instagram ↗</a></blockquote><figcaption>${esc(o.legende)}</figcaption></figure>`).join('')}</div></section>`:''}
  ${x.ordonnance?`<section class="d-rx"><div class="in"><div><span class="kick r">the prescription</span><h2>how to wear it now.</h2><p>How to wear this show today, without a time machine.</p></div>${feuille(x.ordonnance)}</div></section>`:''}
  ${meme.length?`<section class="sec in"><div class="tete"><h2>more ${esc(PLUR[p.slug])}.</h2><a class="tout" href="#section-${p.slug}">see all →</a></div><div class="cartes">${meme.map(carte).join('')}</div></section>`:''}
